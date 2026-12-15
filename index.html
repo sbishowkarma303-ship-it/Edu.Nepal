@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b35">
+  <meta name="description" content="Edu.Nepal — learn from trusted teachers across Nepal.">
+  <title>Edu.Nepal — Learn without limits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">E</span><span>Edu<span class="brand-dot">.</span>Nepal</span></a>
+    <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search lessons, subjects, teachers…" aria-label="Search lessons"></div>
+    <div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button><button class="btn btn-outline" id="loginOpen">Log in</button><button class="btn btn-primary" id="signupOpen">Get started</button><button class="avatar hidden" id="accountBtn" aria-label="Account">U</button></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> LEARNING MADE FOR NEPAL</div><h1>Knowledge opens<br><em>every door.</em></h1><p>Learn from trusted educators. Explore lessons made to help you grow, one video at a time.</p><div class="hero-actions"><button class="btn btn-primary btn-large" id="exploreBtn">Explore lessons <span>↗</span></button><button class="btn btn-ghost btn-large" id="teacherInfoBtn">Become a teacher <span>→</span></button></div><div class="hero-note"><span class="avatar-stack"><i>शि</i><i>अ</i><i>वि</i></span><span>Made for curious minds across Nepal</span></div></div>
+      <div class="hero-art" aria-label="Education illustration"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-card card-main"><div class="art-card-top"><span class="pill">FEATURED LEARNING</span><span>✦</span></div><div class="book-illustration"><div class="book book-back"></div><div class="book book-front"><b>अ</b><small>LEARN · GROW</small></div><span class="spark spark-a">✳</span><span class="spark spark-b">✦</span></div><div class="art-card-bottom"><div><b>Curiosity starts here.</b><small>Every subject. Every learner.</small></div><span class="play-bubble">▶</span></div></div><div class="float-tag tag-top">✦ &nbsp; Learn at your pace</div><div class="float-tag tag-bottom">◉ &nbsp; Teacher-approved lessons</div><div class="art-sun"></div></div>
+    </section>
+    <section class="stats-row"><div><strong>01</strong><span>Trusted teachers</span></div><div><strong>∞</strong><span>Room to explore</span></div><div><strong>🇳🇵</strong><span>Made for Nepal</span></div></section>
+    <section class="content-section" id="lessons"><div class="section-heading"><div><div class="eyebrow">YOUR NEXT DISCOVERY</div><h2>Explore lessons</h2><p>Fresh knowledge, explained by educators you can trust.</p></div><button class="text-btn" id="refreshBtn">Refresh feed ↻</button></div>
+      <div class="category-row" id="categoryRow"><button class="category active" data-category="All">All subjects</button><button class="category" data-category="Science">Science</button><button class="category" data-category="Mathematics">Mathematics</button><button class="category" data-category="English">English</button><button class="category" data-category="Technology">Technology</button><button class="category" data-category="Social Studies">Social studies</button></div>
+      <div id="videoGrid" class="video-grid"><div class="loading-card"><span class="loader"></span><p>Loading lessons…</p></div></div>
+      <div class="empty-state hidden" id="emptyState"><div class="empty-icon">✧</div><h3>Your next lesson is waiting</h3><p>There are no public lessons here yet. Check back soon, or apply to teach on Edu.Nepal.</p><button class="btn btn-outline" id="emptyTeacherBtn">Apply to become a teacher</button></div>
+    </section>
+    <section class="teacher-banner"><div class="teacher-icon">✎</div><div><div class="eyebrow">FOR EDUCATORS</div><h2>Great teachers change everything.</h2><p>Share your knowledge with learners across Nepal. Every teacher application is reviewed before upload access is granted.</p></div><button class="btn btn-light" id="applyBtn">Apply to teach <span>↗</span></button></section>
+  </main>
+  <footer><a class="brand" href="./"><span class="brand-mark">E</span><span>Edu<span class="brand-dot">.</span>Nepal</span></a><span>Learn together. Grow together. <b>🇳🇵</b></span><span>© <span id="year"></span> Edu.Nepal</span></footer>
+  <div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-brand"><span class="brand-mark">E</span><span>Edu.Nepal</span></div><div id="modalContent"></div></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
