@@ -5,7 +5,7 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JqU9xAqG0wAeWiMkSqLCxA_Hmh11OkC
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 const $ = (id) => document.getElementById(id);
-const state = { user:null, profile:null, category:"All", videos:[], modalMode:null };
+const state = { user:null, profile:null, category:"All", grade:"all", videos:[], modalMode:null };
 $("year").textContent = new Date().getFullYear();
 
 function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),3500)}
