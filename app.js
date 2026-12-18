@@ -22,7 +22,7 @@ function teacherForm(){if(!state.user){authForm("signup");toast("Create an accou
 <label class="field"><span>First name</span><input name="first_name" required maxlength="80" autocomplete="given-name" placeholder="First name"></label>
 <label class="field"><span>Middle name (optional)</span><input name="middle_name" maxlength="80" autocomplete="additional-name" placeholder="Middle name"></label>
 <label class="field"><span>Surname</span><input name="surname" required maxlength="80" autocomplete="family-name" placeholder="Surname"></label>
-<label class="field"><span>Phone number</span><input name="phone" type="tel" required maxlength="10" minlength="10" inputmode="numeric" autocomplete="tel-national" pattern="9[0-9]{9}" placeholder="98XXXXXXXX"></label>
+<label class="field"><span>Phone number</span><input name="phone" type="tel" required maxlength="10" minlength="10" inputmode="numeric" autocomplete="tel-national" pattern="9[6-8][0-9]{8}" placeholder="98XXXXXXXX"></label>
 <label class="field"><span>Email address</span><input type="email" value="${escapeHtml(state.user.email||"")}" readonly></label>
 <label class="field"><span>Teaching subject</span><input name="subject" required maxlength="100" placeholder="e.g. Mathematics"></label>
 <label class="field"><span>Teaching experience</span><textarea name="experience" required maxlength="2000" placeholder="Describe your teaching experience, years of experience, qualifications or relevant skills. If you have no formal experience, tell us why you would like to teach."></textarea></label>
