@@ -4,3 +4,22 @@
 .live-section{padding:0 0 72px}.live-toolbar{display:flex;gap:12px;justify-content:flex-end;margin:20px 0}.live-toolbar label{font-size:12px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:8px}.live-toolbar select{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:9px 12px;font:inherit}.live-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.live-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:var(--shadow)}.live-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.live-status{font-size:9px;font-weight:800;letter-spacing:1px;padding:6px 9px;border-radius:20px;background:#fff0eb;color:#d85f40}.live-status.is-live{background:#e4f8ed;color:#16834c}.live-card h3{font:800 16px Manrope;margin:0 0 7px}.live-card p{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 12px}.live-meta{font-size:11px;color:#657188;line-height:1.9}.live-card .btn{width:100%;margin-top:14px}.live-empty{grid-column:1/-1;background:#fff;border:1px dashed var(--line);border-radius:14px;text-align:center;padding:32px;color:var(--muted);font-size:12px}.live-empty b{display:block;color:var(--ink);font:800 16px Manrope;margin-bottom:7px}@media(max-width:850px){.live-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.live-section .section-heading{align-items:flex-start;gap:12px;flex-direction:column}.live-toolbar{justify-content:stretch;flex-wrap:wrap}.live-toolbar label{flex:1;justify-content:space-between}.live-toolbar select{max-width:65%;flex:1}.live-grid{grid-template-columns:1fr}}
 
 .teacher-rating-panel{margin-top:22px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff}.teacher-rating-panel h3{font:800 16px Manrope;margin:0 0 10px}.teacher-rating-panel p{font-size:12px;color:var(--muted)}#teacherRatingSummary{font-size:13px;color:var(--muted);margin-bottom:12px}#teacherRatingSummary strong{font-size:18px;color:#d58a24}
+
+
+/* Clear student and teacher entry points */
+.account-choices{padding:0 0 68px}
+.account-choices-heading{text-align:center;margin-bottom:22px}
+.account-choices-heading h2{font:800 28px Manrope;letter-spacing:-.8px;margin:8px 0}
+.account-choices-heading p{font-size:13px;color:var(--muted);margin:0}
+.account-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:900px;margin:auto}
+.account-choice{background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 10px 30px #101b3508}
+.account-choice-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#fff0eb;color:#df704f;font-size:22px;margin-bottom:17px}
+.teacher-choice .account-choice-icon{background:#eaf0ff;color:#425f9c}
+.account-choice-kicker{font-size:9px;letter-spacing:1.5px;font-weight:800;color:var(--orange)}
+.account-choice h3{font:800 20px Manrope;margin:7px 0}
+.account-choice p{font-size:12px;line-height:1.7;color:var(--muted);min-height:42px;margin:0 0 17px}
+.account-choice-actions{display:flex;gap:9px;flex-wrap:wrap}
+.account-choice-actions .btn{flex:1;min-width:145px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:11px 13px;font-size:11px}
+.account-choice small{display:block;margin-top:14px;font-size:10px;line-height:1.5;color:var(--muted)}
+body.dark .account-choice{background:#131f36;border-color:#27344c}
+@media(max-width:600px){.account-choices{padding-bottom:48px}.account-choices-heading h2{font-size:24px}.account-choice-grid{grid-template-columns:1fr;gap:12px}.account-choice{padding:20px}.account-choice p{min-height:0}.account-choice-actions{flex-direction:column}.account-choice-actions .btn{width:100%}}
