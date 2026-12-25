@@ -26,10 +26,15 @@ $("studentForm").onsubmit=async e=>{
  try{
   if(signup){
    const fullName=String(f.get("name")||"").trim();if(!fullName)throw new Error("Please enter your full name.");
-   const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName,account_type:"student"},emailRedirectTo:redirectUrl}});
-   if(error)throw error;
-   if(!data.session){message("Your student account has been created. Please confirm your email using the link we sent, then return here and log in.");return;}
-   await enterStudent(data.user);
+   const response=await fetch("https://foyzqrefnnhsehcosnjy.supabase.co/functions/v1/student-signup",{
+    method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_JqU9xAqG0wAeWiMkSqLCxA_Hmh11OkC"},
+    body:JSON.stringify({email,password,full_name:fullName})
+   });
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(result.error||"Unable to create your student account.");
+   const {data:loginData,error:loginError}=await supabase.auth.signInWithPassword({email,password});
+   if(loginError)throw loginError;
+   await enterStudent(loginData.user);
   }else{
    const {data,error}=await supabase.auth.signInWithPassword({email,password});
    if(error){
