@@ -5,7 +5,51 @@
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2.57.4";
 const supabase=createClient("https://foyzqrefnnhsehcosnjy.supabase.co","sb_publishable_JqU9xAqG0wAeWiMkSqLCxA_Hmh11OkC");
-const $=id=>document.getElementById(id);let signup=false;document.querySelectorAll("[data-password-toggle]").forEach(btn=>btn.addEventListener("click",()=>{const field=$(btn.dataset.passwordToggle);const visible=field.type==="password";field.type=visible?"text":"password";btn.textContent=visible?"Hide":"Show";btn.setAttribute("aria-label",visible?"Hide password":"Show password")}));
-$("switchBtn").onclick=()=>{signup=!signup;$("nameField").hidden=!signup;$("heading").textContent=signup?"Create student account":"Student log in";$("intro").textContent=signup?"Register as a student to start learning.":"Log in to watch lessons, join live classes and learn with Edu.Nepal.";$("submitBtn").textContent=signup?"Create student account":"Log in as student";$("switchText").textContent=signup?"Already registered?":"New student?";$("switchBtn").textContent=signup?"Log in":"Create account";$("message").textContent=""};
-$("studentForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.currentTarget),email=String(f.get("email")).trim(),password=String(f.get("password"));$("submitBtn").disabled=true;$("message").textContent=signup?"Creating your account…":"Signing in…";try{let result;if(signup){result=await supabase.auth.signUp({email,password,options:{data:{full_name:String(f.get("name")).trim(),account_type:"student"},emailRedirectTo:location.origin+location.pathname}});if(!result.error&&!result.data.session){$("message").textContent="Account created. Confirm your email, then return here to log in.";return}}else result=await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;const {data:profile,error}=await supabase.from("profiles").select("account_type").eq("id",result.data.user.id).maybeSingle();if(error)throw error;if(profile?.account_type==="teacher"||profile?.account_type==="admin"){await supabase.auth.signOut();throw new Error("This is not a student account. Please use the correct portal.")}location.href="./student-home.html";}catch(err){$("message").textContent=err.message||"Unable to continue. Please try again."}finally{$("submitBtn").disabled=false}};
+const $=id=>document.getElementById(id);
+let signup=false;
+const redirectUrl=location.origin+location.pathname;
+document.querySelectorAll("[data-password-toggle]").forEach(btn=>btn.addEventListener("click",()=>{const field=$(btn.dataset.passwordToggle);const visible=field.type==="password";field.type=visible?"text":"password";btn.textContent=visible?"Hide":"Show";btn.setAttribute("aria-label",visible?"Hide password":"Show password")}));
+function message(text){$("message").textContent=text}
+function setBusy(busy){$("submitBtn").disabled=busy;$("submitBtn").textContent=busy?(signup?"Creating account…":"Signing in…"):(signup?"Create student account":"Log in as student")}
+function roleOf(user,profile){return String(profile?.account_type||user?.user_metadata?.account_type||"student").toLowerCase()}
+async function enterStudent(user){
+ const {data:profile,error}=await supabase.from("profiles").select("account_type").eq("id",user.id).maybeSingle();
+ if(error)throw new Error("We couldn't verify your account type. Please try again. ("+error.message+")");
+ const role=roleOf(user,profile);
+ if(role!=="student"){await supabase.auth.signOut();throw new Error("This account is registered as "+role+". Please use the correct portal.");}
+ location.replace("./student-home.html");
+}
+$("switchBtn").onclick=()=>{signup=!signup;$("nameField").hidden=!signup;$("heading").textContent=signup?"Create student account":"Student log in";$("intro").textContent=signup?"Register as a student to start learning.":"Log in to watch lessons, join live classes and learn with Edu.Nepal.";$("submitBtn").textContent=signup?"Create student account":"Log in as student";$("switchText").textContent=signup?"Already registered?":"New student?";$("switchBtn").textContent=signup?"Log in":"Create account";message("");};
+$("studentForm").onsubmit=async e=>{
+ e.preventDefault();const f=new FormData(e.currentTarget),email=String(f.get("email")).trim().toLowerCase(),password=String(f.get("password"));
+ setBusy(true);message(signup?"Creating your account…":"Signing in…");
+ try{
+  if(signup){
+   const fullName=String(f.get("name")||"").trim();if(!fullName)throw new Error("Please enter your full name.");
+   const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName,account_type:"student"},emailRedirectTo:redirectUrl}});
+   if(error)throw error;
+   if(!data.session){message("Your student account has been created. Please confirm your email using the link we sent, then return here and log in.");return;}
+   await enterStudent(data.user);
+  }else{
+   const {data,error}=await supabase.auth.signInWithPassword({email,password});
+   if(error){
+    if(error.code==="email_not_confirmed"||/email not confirmed/i.test(error.message)){
+     message("Please confirm your email first. Use the button below to send a new confirmation link.");
+     let resend=$("resendConfirmation");
+     if(!resend){resend=document.createElement("button");resend.id="resendConfirmation";resend.type="button";resend.className="btn btn-outline";resend.textContent="Resend confirmation email";$("studentForm").appendChild(resend);}
+     resend.onclick=async()=>{resend.disabled=true;resend.textContent="Sending…";const {error:resendError}=await supabase.auth.resend({type:"signup",email,options:{emailRedirectTo:redirectUrl}});if(resendError){message(resendError.message);resend.disabled=false;resend.textContent="Resend confirmation email";}else{message("A new confirmation email has been sent. Check your inbox and spam folder.");resend.textContent="Email sent";}};
+     return;
+    }
+    throw error;
+   }
+   await enterStudent(data.user);
+  }
+ }catch(err){message(err.message||"Unable to continue. Please try again.");}
+ finally{setBusy(false);}
+};
+(async()=>{
+ const {data:{session},error}=await supabase.auth.getSession();
+ if(error){message(error.message);return;}
+ if(session?.user){try{await enterStudent(session.user);}catch(err){message(err.message);}}
+})();
 </script></body></html>
